@@ -118,7 +118,7 @@
             @if (! empty($portfolio->images2_url) || ! empty($portfolio->images3_url) || ! empty($portfolio->images4_url))
             <div class="custom-layout-gallery portfolio-showcase mt-lg-100">
                 @if (! empty($portfolio->images2_url) || ! empty($portfolio->images3_url))
-                <div class="portfolio-showcase-grid">
+                <div class="portfolio-showcase-grid mb-30">
                     @if (! empty($portfolio->images2_url))
                     <figure class="portfolio-showcase-card">
                         <div class="portfolio-showcase-frame">
