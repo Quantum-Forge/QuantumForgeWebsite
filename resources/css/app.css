@@ -57,3 +57,113 @@
 .icofont-whatsapp:before { content: "\f232"; }
 .icofont-instagram:before { content: "\f16d"; }
 .icofont-linkedin:before { content: "\f08c"; }
+
+/* Portfolio detail — product screenshot showcase */
+.portfolio-showcase-hero,
+.portfolio-showcase-card,
+.portfolio-showcase-wide {
+	margin: 0;
+}
+
+.portfolio-showcase-frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 14px;
+	background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+	border: 1px solid rgba(26, 115, 232, 0.2);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.06) inset,
+		0 16px 48px rgba(15, 23, 42, 0.12),
+		0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.portfolio-showcase-frame::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 36px;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, transparent 100%);
+	border-radius: 14px 14px 0 0;
+}
+
+.portfolio-showcase-frame--hero::before,
+.portfolio-showcase-frame--wide::before {
+	height: 28px;
+}
+
+.portfolio-showcase-frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+	vertical-align: middle;
+}
+
+.portfolio-showcase-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+	align-items: stretch;
+}
+
+@media (min-width: 768px) {
+	.portfolio-showcase-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 30px;
+	}
+}
+
+.portfolio-showcase-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.portfolio-showcase-card:hover {
+		transform: translateY(-3px);
+	}
+
+	.portfolio-showcase-card:hover .portfolio-showcase-frame {
+		box-shadow:
+			0 1px 0 rgba(255, 255, 255, 0.08) inset,
+			0 20px 56px rgba(26, 115, 232, 0.18),
+			0 6px 16px rgba(15, 23, 42, 0.1);
+		border-color: rgba(26, 115, 232, 0.35);
+	}
+}
+
+.portfolio-showcase-card .portfolio-showcase-frame {
+	flex: 1;
+	min-height: 240px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px;
+}
+
+@media (min-width: 992px) {
+	.portfolio-showcase-card .portfolio-showcase-frame {
+		min-height: 320px;
+	}
+}
+
+.portfolio-showcase-card .portfolio-showcase-frame img {
+	max-height: min(72vh, 620px);
+	width: auto;
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+.portfolio-showcase-hero .portfolio-showcase-frame {
+	padding: 10px;
+}
+
+.portfolio-showcase-frame--wide {
+	padding: 10px;
+}

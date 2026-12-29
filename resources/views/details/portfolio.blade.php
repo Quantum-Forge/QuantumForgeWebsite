@@ -75,14 +75,27 @@
                 </div>
             </div>
 
+            @php
+                $screenshotAlt = $portfolio->title . ' — tangkapan layar';
+            @endphp
+
             <!-- Start Thumbnail -->
+            @if (! empty($portfolio->images1_url))
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="custom-column-thumbnail mt-lg-70">
-                        <img class="w-100" src="{{ $portfolio->images1_url }}" alt="finance">
-                    </div>
+                    <figure class="portfolio-showcase portfolio-showcase-hero mt-lg-70">
+                        <div class="portfolio-showcase-frame portfolio-showcase-frame--hero">
+                            <img
+                                src="{{ $portfolio->images1_url }}"
+                                alt="{{ $screenshotAlt }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                    </figure>
                 </div>
             </div>
+            @endif
 
             <!-- Start Digital Marketion Area -->
             <div class="row mt-lg-100">
@@ -102,25 +115,50 @@
             <!-- End Digital Marketion Area -->
 
             <!-- Start Gallery Area -->
-            <div class="custom-layout-gallery mt-lg-100 {{ empty($portfolio->images2_url) && empty($portfolio->images3_url) && empty($portfolio->images4_url) ? 'd-none' : '' }}">
-                <div class="row mb-n30">
-                    <div class="col-lg-6 col-md-6 col-12">
-                        <div class="thumbnail">
-                            <img class="w-100" style="width: 573px !important; height: 614px !important;" src="{{ $portfolio->images2_url }}" alt="finance">
+            @if (! empty($portfolio->images2_url) || ! empty($portfolio->images3_url) || ! empty($portfolio->images4_url))
+            <div class="custom-layout-gallery portfolio-showcase mt-lg-100">
+                @if (! empty($portfolio->images2_url) || ! empty($portfolio->images3_url))
+                <div class="portfolio-showcase-grid">
+                    @if (! empty($portfolio->images2_url))
+                    <figure class="portfolio-showcase-card">
+                        <div class="portfolio-showcase-frame">
+                            <img
+                                src="{{ $portfolio->images2_url }}"
+                                alt="{{ $screenshotAlt }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6 col-12 mt-50">
-                        <div class="thumbnail">
-                            <img class="w-100" style="width: 573px !important; height: 614px !important;" src="{{ $portfolio->images3_url }}" alt="finance">
+                    </figure>
+                    @endif
+                    @if (! empty($portfolio->images3_url))
+                    <figure class="portfolio-showcase-card">
+                        <div class="portfolio-showcase-frame">
+                            <img
+                                src="{{ $portfolio->images3_url }}"
+                                alt="{{ $screenshotAlt }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
-                    </div>
-                    <div class="col-lg-12 mtb-30">
-                        <div class="thumbnail">
-                            <img class="w-100" src="{{ $portfolio->images4_url }}" alt="finance">
-                        </div>
-                    </div>
+                    </figure>
+                    @endif
                 </div>
+                @endif
+                @if (! empty($portfolio->images4_url))
+                <figure class="portfolio-showcase-wide mt-30 mt-lg-50">
+                    <div class="portfolio-showcase-frame portfolio-showcase-frame--wide">
+                        <img
+                            src="{{ $portfolio->images4_url }}"
+                            alt="{{ $screenshotAlt }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </div>
+                </figure>
+                @endif
             </div>
+            @endif
             <!-- End Gallery Area -->
         </div>
     </div>
