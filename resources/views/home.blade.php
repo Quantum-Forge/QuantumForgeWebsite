@@ -9,9 +9,9 @@
 <section class="service-banner-section" style="background-image:url('{{ asset('images/background/intro-1.png') }}')">
     <div class="auto-container">
 			<div class="content-box">
-				<h2>Apakah <span>Kamu</span> Mencari <span>Software House</span> ?</h2>
+				<h1>Apakah <span>Kamu</span> Mencari <span>Software House</span> ?</h1>
 				<div class="text">Kami membantu Anda dengan layanan pengembangan perangkat lunak berkualitas tinggi untuk merancang dan mengembangkan aplikasi web atau aplikasi mobile yang dibuat khusus untuk memenuhi kebutuhan bisnis unik Anda. Hubungi kami untuk konsultasi gratis.</div>
-				<a href="contact.php" class="theme-btn btn-style-one"><span class="txt">Hubungi Kami</span></a>
+				<a href="{{ route('contact') }}" class="theme-btn btn-style-one"><span class="txt">Hubungi Kami</span></a>
 			</div>
 
 		</div>

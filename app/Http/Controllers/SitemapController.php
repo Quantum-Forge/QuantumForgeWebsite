@@ -27,11 +27,20 @@ class SitemapController extends Controller
 
     public function robots(): Response
     {
+        $base = rtrim(config('app.url'), '/');
+        $signal = config('agent.content_signal', 'search=yes, ai-train=no');
+
         $body = implode("\n", [
+            '# As a condition of accessing this website, you agree to abide by the following content signals:',
+            '# (a) If a content-signal = yes, you may collect content for the corresponding use.',
+            '# (b) If a content-signal = no, you may not collect content for the corresponding use.',
+            '# search: search indexing; ai-input: RAG/grounding; ai-train: model training.',
+            '',
             'User-agent: *',
+            'Content-Signal: '.$signal,
             'Disallow:',
             '',
-            'Sitemap: '.url('/sitemap.xml'),
+            'Sitemap: '.$base.'/sitemap.xml',
             '',
         ]);
 
@@ -56,6 +65,8 @@ class SitemapController extends Controller
             $this->entry(route('contact'), $now, 'monthly', '0.6'),
             $this->entry(route('section.blog.mobile_app'), $now, 'monthly', '0.6'),
             $this->entry(route('section.blog.web_app'), $now, 'monthly', '0.6'),
+            $this->entry(route('terms'), $now, 'yearly', '0.3'),
+            $this->entry(route('privacy'), $now, 'yearly', '0.3'),
         ];
     }
 

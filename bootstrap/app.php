@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Record non-admin web visits
         $middleware->appendToGroup('web', \App\Http\Middleware\RecordVisit::class);
+        $middleware->prependToGroup('web', \App\Http\Middleware\NegotiateAgentContent::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // You can customize exception handling here

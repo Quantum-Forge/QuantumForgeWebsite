@@ -17,7 +17,8 @@ class RecordVisit
         if (
             $request->isMethod('get')
             && ! str_starts_with($request->path(), 'admin')
-            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt'], true)
+            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt', 'llms.txt', 'mcp'], true)
+            && ! str_starts_with($request->path(), '.well-known/')
         ) {
             try {
                 Visit::create([

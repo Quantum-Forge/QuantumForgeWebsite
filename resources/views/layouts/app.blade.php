@@ -9,7 +9,10 @@
     <meta name="keywords" content="@yield('meta_keywords', 'Software House Makassar, Web Development, Mobile App, Digital Marketing, IT Consultant, Jasa Pembuatan Website')">
     <meta name="author" content="Quantum Forge">
     <meta name="robots" content="index, follow">
-    
+    <meta name="is-agentic-site-type" content="{{ config('agent.site_type_meta', 'business') }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="alternate" type="text/markdown" href="{{ url()->current() }}">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -25,7 +28,11 @@
     <meta property="twitter:image" content="@yield('og_image', asset('images/logo.png'))">
 
     <!-- Schema Markup -->
-    @yield('schema_markup')
+    @hasSection('schema_markup')
+        @yield('schema_markup')
+    @else
+        @include('partials.agent-structured-data')
+    @endif
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1A73E8">
@@ -81,6 +88,7 @@
 <script src="{{ asset('js/owl.js') }}" defer></script>
 <script src="{{ asset('js/validate.js') }}" defer></script>
 <script src="{{ asset('js/script.js') }}?v=20261217b" defer></script>
+<script src="{{ asset('js/agent-tools.js') }}?v=1" defer></script>
 
 </body>
 </html>

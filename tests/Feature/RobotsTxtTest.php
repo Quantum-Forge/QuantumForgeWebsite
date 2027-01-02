@@ -13,6 +13,7 @@ class RobotsTxtTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
         $response->assertSee('User-agent: *');
-        $response->assertSee('Sitemap: '.url('/sitemap.xml'));
+        $response->assertSee('Content-Signal:', false);
+        $response->assertSee('Sitemap: '.rtrim(config('app.url'), '/').'/sitemap.xml');
     }
 }

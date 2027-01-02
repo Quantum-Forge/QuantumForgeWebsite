@@ -45,7 +45,9 @@
 					<!-- Contact Form -->
 					<div class="contact-form">
 						<!-- Contact Form -->
-						<form method="post" action="php/whatsapp.php" id="contact-form">
+						<form method="post" action="php/whatsapp.php" id="contact-form"
+							toolname="contact_quantum_forge"
+							tooldescription="Kirim pertanyaan proyek ke Quantum Forge: nama, telepon, topik layanan, dan pesan.">
 							<div class="row clearfix">
 								<div class="col-lg-4 col-md-6 col-sm-12 form-group">
 									<input type="text" name="name" placeholder="Name *" required>

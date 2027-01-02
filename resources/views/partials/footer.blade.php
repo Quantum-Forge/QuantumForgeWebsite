@@ -11,7 +11,7 @@
                     <div class="footer-column col-lg-6 col-md-6 col-sm-12">
                         <div class="footer-widget logo-widget">
                             <div class="logo">
-                                <a href="index.php"><img class="py-3 img-fluid" width="175" height="80" src="{{ asset('images/logo.png') }}" alt="" /></a>
+                                <a href="{{ route('home') }}"><img class="py-3 img-fluid" width="175" height="80" src="{{ asset('images/logo.png') }}" alt="Quantum Forge" /></a>
                             </div>
                             <div class="call">
                                 <a href="#">Kontak Kami</a>
@@ -26,10 +26,10 @@
                         <div class="footer-widget links-widget">
                             <h5>Perusahaan</h5>
                             <ul class="list-link">
-                                <li><a href="about.php">Tentang Kami</a></li>
+                                <li><a href="{{ route('about') }}">Tentang Kami</a></li>
                                 <li><a href="https://discord.gg/hRazTHsBe8">Team</a></li>
-                                <li><a href="contact.php">Kontak</a></li>
-                                <li><a href="contact.php">Kantor</a></li>
+                                <li><a href="{{ route('contact') }}">Kontak</a></li>
+                                <li><a href="{{ route('contact') }}">Kantor</a></li>
                             </ul>
                         </div>
                     </div>
@@ -46,9 +46,11 @@
                         <div class="footer-widget links-widget">
                             <h5>Link Cepat</h5>
                             <ul class="list-link">
-                                <li><a href="index.php">Beranda</a></li>
-                                <li><a href="about.php">Tentang</a></li>
-                                <li><a href="contact.php">Kontak</a></li>
+                                <li><a href="{{ route('home') }}">Beranda</a></li>
+                                <li><a href="{{ route('about') }}">Tentang</a></li>
+                                <li><a href="{{ route('contact') }}">Kontak</a></li>
+                                <li><a href="{{ route('terms') }}">Syarat &amp; Ketentuan</a></li>
+                                <li><a href="{{ route('privacy') }}">Kebijakan Privasi</a></li>
                                 <li><a href="https://discord.gg/hRazTHsBe8">Komunitas</a></li>
                             </ul>
                         </div>
