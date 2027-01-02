@@ -37,35 +37,15 @@ class Article extends Model
         $html = preg_replace('/<(ul|ol)\b[^>]*>/i', '<$1 class="list-style-one">', $html);
         $html = $this->normalizeBlockquotes($html);
 
-        $enabled = (bool) config('services.adsense.enabled');
-        $clientId = trim((string) config('services.adsense.client_id'));
-        $inArticleSlot = trim((string) config('services.adsense.in_article_slot'));
-
-        if (! $enabled || $clientId === '' || $inArticleSlot === '') {
+        if (stripos($html, 'container-2fac3dba23b250acdc72126dea6924cb') !== false) {
             return $html;
         }
 
-        if (stripos($html, 'adsbygoogle') !== false) {
-            return $html;
-        }
-
-        $afterParagraph = (int) config('services.adsense.in_article_after_paragraph', 2);
-        $afterParagraph = max(1, $afterParagraph);
-
-        $adHtml = $this->adsenseInArticleHtml($clientId, $inArticleSlot);
-
-        return $this->injectHtmlAfterNthParagraph($html, $adHtml, $afterParagraph);
-    }
-
-    private function adsenseInArticleHtml(string $clientId, string $slot): string
-    {
-        $clientEscaped = e($clientId);
-        $slotEscaped = e($slot);
-
-        return '<div class="my-4" style="text-align:center">'
-            . '<ins class="adsbygoogle" style="display:block" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="' . $clientEscaped . '" data-ad-slot="' . $slotEscaped . '"></ins>'
-            . '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>'
-            . '</div>';
+        return $this->injectHtmlAfterNthParagraph(
+            $html,
+            view('partials.ads.native')->render(),
+            2
+        );
     }
 
     private function injectHtmlAfterNthParagraph(string $html, string $injectionHtml, int $n): string

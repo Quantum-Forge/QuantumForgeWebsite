@@ -14,7 +14,11 @@ class RecordVisit
         $response = $next($request);
 
         // Only record GET requests and skip Filament admin routes
-        if ($request->isMethod('get') && !str_starts_with($request->path(), 'admin')) {
+        if (
+            $request->isMethod('get')
+            && ! str_starts_with($request->path(), 'admin')
+            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt'], true)
+        ) {
             try {
                 Visit::create([
                     'path' => '/'.$request->path(),

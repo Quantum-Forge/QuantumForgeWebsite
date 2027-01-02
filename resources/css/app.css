@@ -167,3 +167,38 @@
 .portfolio-showcase-frame--wide {
 	padding: 10px;
 }
+
+.qf-ad {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 24px 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.qf-ad-native {
+	display: block;
+}
+
+.qf-ad-desktop {
+	display: none;
+}
+
+.qf-ad-mobile {
+	display: flex;
+}
+
+.qf-ad-sidebar {
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.qf-ad-desktop {
+		display: flex;
+	}
+
+	.qf-ad-mobile {
+		display: none;
+	}
+}

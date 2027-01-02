@@ -6,6 +6,10 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PortfolioController;
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\SitemapController;
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots']);
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');

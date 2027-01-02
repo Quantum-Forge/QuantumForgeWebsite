@@ -9,7 +9,6 @@
     <meta name="keywords" content="@yield('meta_keywords', 'Software House Makassar, Web Development, Mobile App, Digital Marketing, IT Consultant, Jasa Pembuatan Website')">
     <meta name="author" content="Quantum Forge">
     <meta name="robots" content="index, follow">
-    <meta name="google-adsense-account" content="{{ config('services.adsense.client_id') }}">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="@yield('og_type', 'website')">
@@ -27,10 +26,6 @@
 
     <!-- Schema Markup -->
     @yield('schema_markup')
-
-    @if(config('services.adsense.enabled') && config('services.adsense.client_id') && request()->routeIs('articles.details'))
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('services.adsense.client_id') }}" crossorigin="anonymous"></script>
-    @endif
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1A73E8">

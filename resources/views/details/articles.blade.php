@@ -70,6 +70,7 @@
                                     <img src="{{ asset('images/logo.png') }}" alt="{{ $article->title }}" />
                                 @endif
                             </div>
+                            @include('partials.ads.leaderboard')
                             <div class="lower-content">
                                 <div class="post-info"><span class="theme_color">{{ $article->category->name ?? 'Uncategorized' }}</span> - {{ $article->published_at ? $article->published_at->format('d M Y') : $article->created_at->format('d M Y') }} oleh <i>Quantum Forge</i></div>
 

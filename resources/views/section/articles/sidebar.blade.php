@@ -59,6 +59,17 @@
                             </div>
 						</div>
 
+                        @if(request()->routeIs('articles.details'))
+                        <div class="sidebar-widget">
+                            @include('partials.ads.banner', [
+                                'key' => '2856ebc0267800baf65675db25a87f43',
+                                'width' => 160,
+                                'height' => 600,
+                                'class' => 'qf-ad-sidebar',
+                            ])
+                        </div>
+                        @endif
+
 						<!-- Tags -->
                         <div class="sidebar-widget tags">
 							<div class="sidebar-title">

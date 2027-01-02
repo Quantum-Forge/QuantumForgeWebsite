@@ -160,6 +160,9 @@
             </div>
             @endif
             <!-- End Gallery Area -->
+
+            @include('partials.ads.leaderboard')
+            @include('partials.ads.native')
         </div>
     </div>
     <!-- Start Project Details -->
