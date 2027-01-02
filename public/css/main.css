@@ -3610,7 +3610,7 @@ img{
 	padding-bottom:80px;
 }
 
-.service-banner-section .content-box h2{
+.service-banner-section .content-box h1{
 	position: relative;
     color: #000000;
     font-weight: 300;
@@ -3618,7 +3618,7 @@ img{
     margin-top: 15px;
 }
 
-.service-banner-section .content-box h2 span{
+.service-banner-section .content-box h1 span{
 	position: relative;
 	font-weight:600;
 	color:#1A73E8;
